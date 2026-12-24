@@ -41,3 +41,11 @@ export function StopIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <Path d="M5 9l7 7 7-7" />
+    </Icon>
+  );
+}

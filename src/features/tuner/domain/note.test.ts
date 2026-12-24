@@ -20,6 +20,11 @@ describe('nearestNote', () => {
     [246.94, 'B3'],
     [453, 'A#4'],
   ])('names %f Hz', (frequency, expected) => {
-    expect(formatNote(nearestNote(frequency))).toBe(expected);
+    expect(formatNote(nearestNote(frequency, 'sharps'))).toBe(expected);
+  });
+
+  it('writes the notes between two letters the way the tuning does', () => {
+    expect(formatNote(nearestNote(77.78, 'flats'))).toBe('Eb2');
+    expect(formatNote(nearestNote(233.08, 'flats'))).toBe('Bb3');
   });
 });

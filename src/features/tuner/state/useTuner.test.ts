@@ -4,7 +4,7 @@ import { useFocusEffect } from 'expo-router';
 import { createMicrophoneSource, MicrophoneError, type FrameListener } from '@/shared/audio';
 
 import { HOLD_DURATION_MS } from '../domain/pitchTrack';
-import { STANDARD_TUNING } from '../domain/guitarStrings';
+import { findTuning, STANDARD_TUNING } from '../domain/guitarTunings';
 import { useTuner } from './useTuner';
 
 jest.mock('expo-router', () => ({ useFocusEffect: jest.fn() }));
@@ -39,7 +39,7 @@ function installFakeMicrophone() {
 
 async function renderListeningTuner() {
   const fake = installFakeMicrophone();
-  const { result } = await renderHook(() => useTuner());
+  const { result } = await renderHook(() => useTuner(STANDARD_TUNING));
   await act(() => result.current.start());
   return { ...fake, result };
 }
@@ -71,8 +71,33 @@ describe('useTuner', () => {
     await hear(toneFrame(112), 3);
     expect(result.current.reading).toMatchObject({ string: { number: 5 }, tuning: 'sharp' });
 
-    await act(() => result.current.lockString(STANDARD_TUNING[2]!));
+    await act(() => result.current.lockString(4));
     expect(result.current.reading).toMatchObject({ string: { number: 4 }, tuning: 'flat' });
+  });
+
+  it('measures against the tuning, and keeps the locked string when it changes', async () => {
+    const { hear } = installFakeMicrophone();
+    const { result, rerender } = await renderHook(
+      ({ tuningId }: { tuningId: string }) => useTuner(findTuning(tuningId)),
+      { initialProps: { tuningId: 'standard' } },
+    );
+    await act(() => result.current.start());
+    await act(() => result.current.lockString(6));
+    await hear(toneFrame(73.42), 3);
+    expect(result.current.reading).toMatchObject({ tuning: 'flat', cents: -200 });
+
+    await rerender({ tuningId: 'dropD' });
+    expect(result.current.lockedString).toMatchObject({ number: 6, note: { letter: 'D' } });
+    expect(result.current.reading).toMatchObject({ tuning: 'in-tune', cents: 0 });
+  });
+
+  it('knows how strongly the string sounds', async () => {
+    const { result, hear } = await renderListeningTuner();
+    await hear(toneFrame(110));
+    expect(result.current.loudness).toBeGreaterThan(0.5);
+
+    await hear(silentFrame);
+    expect(result.current.loudness).toBe(0);
   });
 
   it('drops the reading after a lasting silence', async () => {
@@ -100,7 +125,7 @@ describe('useTuner', () => {
   it('explains why the microphone did not start, and can retry', async () => {
     const { microphone, hear } = installFakeMicrophone();
     microphone.start.mockRejectedValueOnce(new MicrophoneError('permission-denied'));
-    const { result } = await renderHook(() => useTuner());
+    const { result } = await renderHook(() => useTuner(STANDARD_TUNING));
 
     await act(() => result.current.start());
     expect(result.current.status).toBe('permission-denied');
@@ -119,7 +144,7 @@ describe('useTuner', () => {
           refuse = () => reject(new MicrophoneError('permission-denied'));
         }),
     );
-    const { result } = await renderHook(() => useTuner());
+    const { result } = await renderHook(() => useTuner(STANDARD_TUNING));
     await act(() => result.current.start());
 
     await blurScreen();

@@ -4,9 +4,14 @@ export const DEFAULT_TEMPO = 100;
 
 const SECONDS_PER_MINUTE = 60;
 
+/** Keeps a tempo in range without rounding it. */
+export function limitTempo(tempo: number): number {
+  return Math.min(MAX_TEMPO, Math.max(MIN_TEMPO, tempo));
+}
+
 /** Nearest whole tempo the metronome can play, in beats per minute. */
 export function clampTempo(tempo: number): number {
-  return Math.min(MAX_TEMPO, Math.max(MIN_TEMPO, Math.round(tempo)));
+  return Math.round(limitTempo(tempo));
 }
 
 export function toSecondsPerBeat(tempo: number): number {

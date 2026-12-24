@@ -1,11 +1,9 @@
-import { STANDARD_TUNING } from './guitarStrings';
+import type { GuitarString } from './guitarStrings';
+import { STANDARD_TUNING } from './guitarTunings';
 import { formatNote } from './note';
 import { readTuning } from './tuningReading';
 
-const [lowE, aString] = STANDARD_TUNING as [
-  (typeof STANDARD_TUNING)[number],
-  (typeof STANDARD_TUNING)[number],
-];
+const [lowE, aString] = STANDARD_TUNING.strings as [GuitarString, GuitarString];
 
 const offsetByCents = (frequency: number, cents: number) => frequency * 2 ** (cents / 1200);
 
@@ -18,17 +16,17 @@ describe('readTuning', () => {
     [5, 'in-tune'],
     [6, 'sharp'],
   ])('judges %i cents as %s', (cents, tuning) => {
-    const reading = readTuning(offsetByCents(aString.frequency, cents), aString);
+    const reading = readTuning(offsetByCents(aString.frequency, cents), aString, 'sharps');
     expect(reading).toMatchObject({ cents, tuning });
   });
 
   it('judges the cents that are shown, not hidden decimals', () => {
-    const reading = readTuning(offsetByCents(aString.frequency, 5.4), aString);
+    const reading = readTuning(offsetByCents(aString.frequency, 5.4), aString, 'sharps');
     expect(reading).toMatchObject({ cents: 5, tuning: 'in-tune' });
   });
 
   it('measures a distant pitch against the given string', () => {
-    const reading = readTuning(aString.frequency, lowE);
+    const reading = readTuning(aString.frequency, lowE, 'sharps');
     expect(reading).toMatchObject({ cents: 500, tuning: 'sharp' });
     expect(formatNote(reading.heardNote)).toBe('A2');
   });

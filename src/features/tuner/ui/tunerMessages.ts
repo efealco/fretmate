@@ -8,11 +8,17 @@ export function isMicrophoneProblem(status: TunerStatus): status is MicrophoneEr
   return status === 'permission-denied' || status === 'unavailable';
 }
 
+export function describeHeadline(status: TunerStatus, t: TunerTranslate): string {
+  if (isMicrophoneProblem(status)) return t(`${status}.title`);
+  return t(`headline.${status}`);
+}
+
 /** What to do next while there is no reading. */
 export function describePrompt(
   { status, lockedString }: Pick<Tuner, 'status' | 'lockedString'>,
   t: TunerTranslate,
 ): string {
+  if (isMicrophoneProblem(status)) return t(`${status}.advice`);
   if (status === 'starting') return t('prompt.starting');
   if (status !== 'listening') return t('prompt.idle');
   return lockedString

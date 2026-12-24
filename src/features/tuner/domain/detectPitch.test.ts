@@ -1,10 +1,13 @@
 import { detectPitch } from './detectPitch';
-import { STANDARD_TUNING } from './guitarStrings';
+import { GUITAR_TUNINGS, STANDARD_TUNING } from './guitarTunings';
 import { centsBetween } from './note';
 
 const FRAME_LENGTH = 4096;
 const SAMPLE_RATES = [44100, 48000];
 const MAX_ERROR_CENTS = 2;
+
+const BRIGHT = [0.2, 0.2, 0.15, 0.12, 0.1, 0.08, 0.06, 0.05];
+const WEAK_FUNDAMENTAL = [0.02, 0.2, 0.15, 0.1, 0.05];
 
 type Waveform = (timeInSeconds: number) => number;
 
@@ -43,19 +46,28 @@ function expectPitch(samples: Float32Array, sampleRate: number, expected: number
 }
 
 describe.each(SAMPLE_RATES)('detectPitch at %i Hz', (sampleRate) => {
-  describe.each(STANDARD_TUNING)('string $number', ({ frequency }) => {
+  describe.each(STANDARD_TUNING.strings)('string $number', ({ frequency }) => {
     it.each([-150, -40, -3, 0, 7, 60, 150])('hears it %i cents off', (cents) => {
       const detuned = frequency * 2 ** (cents / 1200);
       expectPitch(record(tone(detuned), sampleRate), sampleRate, detuned);
     });
 
     it.each([
-      ['bright', [0.2, 0.2, 0.15, 0.12, 0.1, 0.08, 0.06, 0.05]],
-      ['with a weak fundamental', [0.02, 0.2, 0.15, 0.1, 0.05]],
+      ['bright', BRIGHT],
+      ['with a weak fundamental', WEAK_FUNDAMENTAL],
       ['with a dominant octave', [0.08, 0.3, 0.06, 0.1]],
     ])('makes no octave error on a tone %s', (_, harmonics) => {
       expectPitch(record(tone(frequency, harmonics), sampleRate), sampleRate, frequency);
     });
+  });
+
+  it.each(GUITAR_TUNINGS)('hears the lowest string of $id, also when it is off', ({ strings }) => {
+    const { frequency } = strings[0]!;
+    for (const cents of [-80, -30, 0, 30, 200]) {
+      const detuned = frequency * 2 ** (cents / 1200);
+      expectPitch(record(tone(detuned, BRIGHT), sampleRate), sampleRate, detuned);
+      expectPitch(record(tone(detuned, WEAK_FUNDAMENTAL), sampleRate), sampleRate, detuned);
+    }
   });
 
   it('hears a decaying string through background noise', () => {

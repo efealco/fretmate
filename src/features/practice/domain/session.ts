@@ -25,13 +25,16 @@ export interface PracticeSession {
   durationByDay: DurationByDay;
 }
 
+export function timedDurationByDay(timer: PracticeTimer, now: number): DurationByDay {
+  return sumByDay(practisedSpans(timer, now).map(splitByDay));
+}
+
 export function createTimedSession(
   timer: PracticeTimer,
   focus: PracticeFocus,
   now: number,
 ): PracticeSession {
-  const durationByDay = sumByDay(practisedSpans(timer, now).map(splitByDay));
-  return { id: timer.id, focus, savedAt: now, durationByDay };
+  return { id: timer.id, focus, savedAt: now, durationByDay: timedDurationByDay(timer, now) };
 }
 
 /** Counts fully towards today, even when it is logged just after midnight. */

@@ -1,5 +1,5 @@
 import type { GuitarString } from './guitarStrings';
-import { centsBetween, nearestNote, type Note } from './note';
+import { centsBetween, nearestNote, type Accidentals, type Note } from './note';
 
 export type Tuning = 'flat' | 'in-tune' | 'sharp';
 
@@ -19,8 +19,18 @@ function tuningOf(cents: number): Tuning {
   return cents < 0 ? 'flat' : 'sharp';
 }
 
-export function readTuning(frequency: number, string: GuitarString): TuningReading {
+export function readTuning(
+  frequency: number,
+  string: GuitarString,
+  accidentals: Accidentals,
+): TuningReading {
   // Rounded before judging, so the number on screen never contradicts the verdict.
   const cents = Math.round(centsBetween(frequency, string.frequency));
-  return { string, heardNote: nearestNote(frequency), frequency, cents, tuning: tuningOf(cents) };
+  return {
+    string,
+    heardNote: nearestNote(frequency, accidentals),
+    frequency,
+    cents,
+    tuning: tuningOf(cents),
+  };
 }

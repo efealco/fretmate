@@ -15,3 +15,14 @@ export function downsample(samples: Float32Array, factor: number): Float32Array 
     mean(samples.subarray(index * factor, (index + 1) * factor)),
   );
 }
+
+const QUIET_DECIBELS = -54;
+const LOUD_DECIBELS = -14;
+const LOUDNESS_STEPS = 10;
+
+/** A level on the scale of the ear, 0 to 1, in steps too small to see. */
+export function loudnessOf(level: number): number {
+  const decibels = 20 * Math.log10(level);
+  const loudness = (decibels - QUIET_DECIBELS) / (LOUD_DECIBELS - QUIET_DECIBELS);
+  return Math.round(Math.min(1, Math.max(0, loudness)) * LOUDNESS_STEPS) / LOUDNESS_STEPS;
+}

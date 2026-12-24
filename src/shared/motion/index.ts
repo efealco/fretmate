@@ -13,7 +13,7 @@ export {
 } from './paths';
 export { pluckEnvelope, STRING_PLUCK, type PluckTiming } from './pluck';
 export { setPathData } from './setPathData';
-export { StringWave, type StringWaveProps } from './StringWave';
+export { StringWave, usePluckTime, type StringWaveProps } from './StringWave';
 export { useFrameLoop } from './useFrameLoop';
 export { useReducedMotion } from './useReducedMotion';
 export { useSettleAnimation } from './useSettleAnimation';

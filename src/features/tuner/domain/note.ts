@@ -3,8 +3,14 @@ export interface Note {
   octave: number;
 }
 
-const NOTE_LETTERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'] as const;
-const SEMITONES_PER_OCTAVE = NOTE_LETTERS.length;
+/** Whether the notes between two letters are written as the lower one raised or the upper one lowered. */
+export type Accidentals = 'sharps' | 'flats';
+
+const NOTE_LETTERS: Record<Accidentals, readonly string[]> = {
+  sharps: ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'],
+  flats: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'],
+};
+const SEMITONES_PER_OCTAVE = 12;
 const CENTS_PER_OCTAVE = 1200;
 
 const CONCERT_A_FREQUENCY = 440;
@@ -26,17 +32,17 @@ export function frequencyOfMidiNumber(midiNumber: number): number {
   return CONCERT_A_FREQUENCY * 2 ** ((midiNumber - CONCERT_A_MIDI_NUMBER) / SEMITONES_PER_OCTAVE);
 }
 
-export function noteOfMidiNumber(midiNumber: number): Note {
+export function noteOfMidiNumber(midiNumber: number, accidentals: Accidentals): Note {
   return {
-    letter: NOTE_LETTERS[midiNumber % SEMITONES_PER_OCTAVE]!,
+    letter: NOTE_LETTERS[accidentals][midiNumber % SEMITONES_PER_OCTAVE]!,
     octave: Math.floor(midiNumber / SEMITONES_PER_OCTAVE) + LOWEST_MIDI_OCTAVE,
   };
 }
 
-export function nearestNote(frequency: number): Note {
+export function nearestNote(frequency: number, accidentals: Accidentals): Note {
   const semitonesFromConcertA =
     SEMITONES_PER_OCTAVE * octavesBetween(frequency, CONCERT_A_FREQUENCY);
-  return noteOfMidiNumber(CONCERT_A_MIDI_NUMBER + Math.round(semitonesFromConcertA));
+  return noteOfMidiNumber(CONCERT_A_MIDI_NUMBER + Math.round(semitonesFromConcertA), accidentals);
 }
 
 export function formatNote({ letter, octave }: Note): string {

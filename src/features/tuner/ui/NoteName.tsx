@@ -11,15 +11,16 @@ interface NoteNameProps {
   color?: ColorName;
 }
 
-const LINE_HEIGHT_RATIO = 1.2;
-const OCTAVE_SIZE_RATIO = 0.45;
+/** As a share of the size. */
+export const NOTE_LINE_HEIGHT = 1.05;
+const OCTAVE_SIZE_RATIO = 0.4;
 
 export function NoteName({ note, size, color }: NoteNameProps) {
   const octaveSize = Math.max(size * OCTAVE_SIZE_RATIO, theme.fontSizes.xs);
   return (
     <Text
       color={color}
-      style={[styles.letter, { fontSize: size, lineHeight: size * LINE_HEIGHT_RATIO }]}
+      style={[styles.letter, { fontSize: size, lineHeight: size * NOTE_LINE_HEIGHT }]}
     >
       {note.letter}
       <Text color={color} style={[styles.octave, { fontSize: octaveSize }]}>

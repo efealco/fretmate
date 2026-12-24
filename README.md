@@ -1,11 +1,15 @@
 # Fretmate
 
-A guitar practice companion: standard-tuning tuner, metronome and practice log, in Turkish and English.
+A guitar practice companion on a dark stage: tuner, metronome and practice log, in Turkish and English.
+Everything that moves in it moves like a string that is plucked, rings and settles.
+
+The tuner knows seven tunings: Standard, Drop D, Double Drop D, DADGAD, Open D, Open G and Half step down.
+
 One Expo / React Native codebase runs on iOS, Android and the web. The web build is published at
 [efealco.tech/fretmate](https://efealco.tech/fretmate/).
 
 The code structure and the rules it follows are described in
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the visual language in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Getting started
 

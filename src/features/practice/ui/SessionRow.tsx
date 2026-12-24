@@ -2,14 +2,16 @@ import { StyleSheet, View } from 'react-native';
 
 import { useLanguage } from '@/shared/i18n';
 import { theme } from '@/shared/theme';
-import { IconButton, Text } from '@/shared/ui';
+import { Text } from '@/shared/ui';
 
 import type { LocalDay } from '../domain/localDay';
 import { sessionDay, sessionDuration, type PracticeSession } from '../domain/session';
 import { usePracticeTranslation } from '../strings';
+import { FocusFigure } from './FocusFigure';
 import { formatRelativeDay } from './formatDay';
 import { formatDuration } from './formatDuration';
 import { TrashIcon } from './practiceIcons';
+import { QuietButton } from './QuietButton';
 
 interface SessionRowProps {
   session: PracticeSession;
@@ -27,6 +29,7 @@ export function SessionRow({ session, today, onDelete }: SessionRowProps) {
 
   return (
     <View style={styles.row}>
+      <FocusFigure focus={session.focus} color="amber" size={36} />
       <View style={styles.description}>
         <Text variant="label">{focus}</Text>
         <Text variant="caption" color="muted">
@@ -34,7 +37,7 @@ export function SessionRow({ session, today, onDelete }: SessionRowProps) {
         </Text>
       </View>
       <Text variant="number">{duration}</Text>
-      <IconButton
+      <QuietButton
         icon={TrashIcon}
         accessibilityLabel={t('deleteSession', { focus, duration, day })}
         onPress={() => onDelete(session)}
@@ -44,6 +47,6 @@ export function SessionRow({ session, today, onDelete }: SessionRowProps) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.md },
+  row: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.md, minHeight: 58 },
   description: { flex: 1 },
 });

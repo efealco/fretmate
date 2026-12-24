@@ -34,10 +34,11 @@ describe('TunerScreen', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Start tuning' }));
 
-    expect(screen.getByText('String 6')).toBeTruthy();
+    expect(screen.getByText('Hearing E2')).toBeTruthy();
     expect(screen.getByText('81.0 Hz')).toBeTruthy();
     expect(screen.getByText('−30')).toBeTruthy();
-    expect(screen.getByText('Flat: tune up')).toBeTruthy();
+    expect(screen.getByText('cents flat')).toBeTruthy();
+    expect(screen.getByText('Tighten the string')).toBeTruthy();
   });
 
   it('explains a refused microphone and offers a retry', async () => {
@@ -59,5 +60,25 @@ describe('TunerScreen', () => {
 
     expect(screen.getByRole('radio', { name: 'String 4, D3', checked: true })).toBeTruthy();
     expect(screen.getByText('Play string 4')).toBeTruthy();
+  });
+
+  it('tunes to the chosen tuning', async () => {
+    installMicrophone(() => Promise.resolve());
+    await render(<TunerScreen />);
+
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Tuning: Standard, E A D G B E. Change' }),
+    );
+    await fireEvent.press(screen.getByRole('radio', { name: 'Open G, D G D G B D' }));
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Tuning: Open G, D G D G B D. Change',
+        includeHiddenElements: true,
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('radio', { name: 'String 5, G2', includeHiddenElements: true }),
+    ).toBeTruthy();
   });
 });

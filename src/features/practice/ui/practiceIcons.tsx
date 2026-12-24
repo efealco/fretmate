@@ -65,3 +65,12 @@ export function FlameIcon(props: IconProps) {
     </Icon>
   );
 }
+
+/** The dashed line that marks the goal in the week. */
+export function GoalLineIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <Path d="M2 12h4M10 12h4M18 12h4" />
+    </Icon>
+  );
+}

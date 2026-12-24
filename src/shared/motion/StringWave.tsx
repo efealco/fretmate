@@ -30,7 +30,7 @@ const STILL_STRENGTH = 0.01;
 const BLUR_OPACITY = 0.16;
 
 /** Clock time of the latest pluck; never for the value the string started with. */
-function usePluckTime(pluckKey: string | number | undefined) {
+export function usePluckTime(pluckKey: string | number | undefined) {
   const pluckedAt = useRef(-Infinity);
   const previousKey = useRef(pluckKey);
   useLayoutEffect(() => {
