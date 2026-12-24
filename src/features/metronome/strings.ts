@@ -1,6 +1,36 @@
 import { createTranslator } from '@/shared/i18n';
 
 export const useMetronomeTranslation = createTranslator({
-  tr: { title: 'Metronom' },
-  en: { title: 'Metronome' },
+  tr: {
+    title: 'Metronom',
+    start: 'Başlat',
+    stop: 'Durdur',
+    bpm: 'BPM',
+    tempoValue: 'Dakikada {tempo} vuruş, {name}',
+    slowDown: 'Tempoyu {step} azalt',
+    speedUp: 'Tempoyu {step} artır',
+    beatsPerBar: 'Ölçüde {total} vuruş',
+    currentBeat: 'Vuruş {current} / {total}',
+    timeSignature: 'Ölçü',
+    quarterBeat: 'Her vuruş bir dörtlük nota',
+    eighthBeat: 'Her vuruş bir sekizlik nota',
+    tapTempo: 'Dokunarak ayarla',
+    tapTempoHint: 'İstediğin hızda birkaç kez dokun',
+  },
+  en: {
+    title: 'Metronome',
+    start: 'Start',
+    stop: 'Stop',
+    bpm: 'BPM',
+    tempoValue: '{tempo} beats per minute, {name}',
+    slowDown: 'Slow down by {step}',
+    speedUp: 'Speed up by {step}',
+    beatsPerBar: '{total} beats per bar',
+    currentBeat: 'Beat {current} of {total}',
+    timeSignature: 'Time signature',
+    quarterBeat: 'Each beat is a quarter note',
+    eighthBeat: 'Each beat is an eighth note',
+    tapTempo: 'Tap tempo',
+    tapTempoHint: 'Tap a few times at the speed you want',
+  },
 });
