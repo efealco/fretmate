@@ -258,7 +258,6 @@ body {
 /* iPhone frame */
 
 .phone {
-  position: relative;
   padding: 12px;
   border-radius: 66px;
   background: #11151e;
@@ -267,22 +266,30 @@ body {
     0 24px 48px -24px rgb(29 36 51 / 55%);
 }
 
+/* The app gets only the area between the two system strips, so it can never be drawn under them. */
 .phone__screen {
-  display: block;
+  display: grid;
+  grid-template-rows: 59px 1fr 34px;
   width: 390px;
   height: 844px;
-  border: 0;
+  overflow: hidden;
   border-radius: 54px;
   background: var(--paper);
 }
 
-.phone__overlay {
-  position: absolute;
-  inset: 12px;
-  pointer-events: none;
+.phone__app {
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
-.phone__overlay > * {
+/* Same colour as the app's header. */
+.phone__status-bar {
+  position: relative;
+  background: var(--cream);
+}
+
+.phone__status-bar > * {
   position: absolute;
 }
 
@@ -305,21 +312,28 @@ body {
   translate: -50%;
 }
 
-.phone__status {
+.phone__status-icons {
   top: 23px;
   right: 27px;
   width: 78px;
   height: 14px;
 }
 
-.phone__home {
-  bottom: 8px;
-  left: 50%;
+/* Same colour as the app's tab bar. */
+.phone__home-indicator {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  background: var(--paper);
+}
+
+.phone__home-indicator::before {
   width: 138px;
   height: 5px;
   border-radius: 3px;
   background: var(--ink);
-  translate: -50%;
+  content: '';
 }
 
 @media (prefers-reduced-motion: reduce) {

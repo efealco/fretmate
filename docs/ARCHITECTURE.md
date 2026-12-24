@@ -19,8 +19,7 @@ codebase; the web build is published to GitHub Pages.
     src/shared/i18n/          language store, `createTranslator(strings)` hook factory
     src/shared/storage/       `createPersistedStore` (zustand + AsyncStorage), cross-frame sync on web, in memory when storage fails
     src/shared/audio/         ports: `MicrophoneSource`, `ClickPlayer`; web and native implementations
-    src/shared/device/        `useDeviceFrame()`: 'iphone' when the page runs in the showcase phone;
-                              `useLayoutMode()`: 'sidebar' or 'tabs'
+    src/shared/device/        `useLayoutMode()`: 'sidebar' or 'tabs'
     src/shared/deployment/    inline script that recovers pages cached before a deployment
     src/shared/layout/        AppShell: sidebar >= 900 px, bottom tabs below
     src/shared/ui/            Screen, Text, Button, Card, IconButton, SegmentedControl, RadioGroup, Radio, RadioPill
@@ -61,8 +60,10 @@ A feature exposes only its screen(s) through `index.ts`. Tests sit next to the c
 
 ## Web deployment
 - App at `/fretmate/app/` (Expo `baseUrl`, static output), showcase at `/fretmate/`.
-- The showcase iframes load `app/`. The phone iframe has `name="iphone"`; `window.name` survives
-  in-frame navigation, so `useDeviceFrame()` reads it and applies iPhone safe-area insets.
+- The showcase iframes load `app/`. The phone draws its own status bar and home indicator, and
+  its iframe fills only the area between them, so the app needs no knowledge of the phone.
+- The phone iframe has `name="iphone"`: frames of one tab share `sessionStorage`, and the reload guard
+  below uses `window.name` to tell them apart.
 - Below 900 px the showcase sends visitors straight to the app.
 - Each deployment deletes the previous hashed bundles, so an inline script in `+html.tsx` reloads a
   page once when cached HTML asks for a missing one (`shared/deployment`).

@@ -39,6 +39,9 @@ jobs:
         run: npm run build:web
       - name: Add the showcase page
         run: cp -r showcase/. dist/
+      # Browsers cache each file for ten minutes; a new address keeps old styles off a new page.
+      - name: Version the showcase assets
+        run: sed -i -E "s/(showcase\.css|showcase\.js|strings\.js)/\1?v=$GITHUB_SHA/" dist/index.html dist/showcase.js
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
