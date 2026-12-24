@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "Fretmate, gitarını akort etmek için mikrofonu dinler. Ses cihazından hiç çıkmaz."
+  }
+}

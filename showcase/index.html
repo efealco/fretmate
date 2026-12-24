@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Two devices do not fit on a small screen, so visitors there get the app itself.
+      if (window.matchMedia('(max-width: 899.98px)').matches) {
+        document.documentElement.classList.add('is-redirecting');
+        window.location.replace('app/');
+      }
+    </script>
+    <title>Fretmate: gitar çalışma arkadaşın</title>
+    <meta
+      name="description"
+      content="Akort aleti, metronom ve çalışma günlüğü tek uygulamada. Web ve iPhone görünümünü yan yana dene."
+    />
+    <link rel="canonical" href="https://efealco.tech/fretmate/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Efe Alço" />
+    <meta property="og:url" content="https://efealco.tech/fretmate/" />
+    <meta property="og:title" content="Fretmate: gitar çalışma arkadaşın" />
+    <meta
+      property="og:description"
+      content="Akort aleti, metronom ve çalışma günlüğü tek uygulamada. Web ve iPhone görünümünü yan yana dene."
+    />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="theme-color" content="#f4ecdf" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231d2433'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23f4ecdf' font-family='Georgia,serif' font-style='italic'>f.</text></svg>"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="showcase.css" />
+    <link rel="modulepreload" href="strings.js" />
+    <script type="module" src="showcase.js"></script>
+    <noscript>
+      <style>
+        .page {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <noscript>
+      <p class="no-script"><a href="app/">Fretmate uygulamasını aç / Open the Fretmate app</a></p>
+    </noscript>
+
+    <div class="page">
+      <header class="masthead">
+        <nav class="toolbar" data-i18n-aria-label="navLabel">
+          <a class="link" href="https://efealco.tech/">
+            <span aria-hidden="true">←</span> efealco.tech
+          </a>
+          <div class="toolbar__actions">
+            <button class="link" type="button" id="language-toggle"></button>
+            <a class="link" href="https://github.com/efealco/fretmate">GitHub</a>
+            <a class="button" href="app/" data-i18n="openApp"></a>
+          </div>
+        </nav>
+        <div class="intro">
+          <h1 class="intro__name">Fretmate<span aria-hidden="true">.</span></h1>
+          <p class="intro__pitch" data-i18n="pitch"></p>
+          <p class="intro__invitation" data-i18n="invitation"></p>
+        </div>
+      </header>
+
+      <main class="stage" id="stage">
+        <figure class="exhibit">
+          <div class="exhibit__area">
+            <div class="slot" id="browser-slot">
+              <div class="device browser">
+                <div class="browser__bar" aria-hidden="true">
+                  <span class="browser__dots"><i></i><i></i><i></i></span>
+                  <span class="browser__address">efealco.tech/fretmate/app</span>
+                </div>
+                <iframe
+                  class="browser__screen"
+                  data-src="app/"
+                  data-i18n-title="webFrameTitle"
+                  allow="microphone; autoplay"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+          <figcaption class="caption">
+            <strong class="caption__name" data-i18n="webCaption"></strong>
+            <span data-i18n="webNote"></span>
+          </figcaption>
+        </figure>
+
+        <figure class="exhibit">
+          <div class="exhibit__area">
+            <div class="slot" id="phone-slot">
+              <div class="device phone">
+                <iframe
+                  class="phone__screen"
+                  name="iphone"
+                  data-src="app/"
+                  data-i18n-title="phoneFrameTitle"
+                  allow="microphone; autoplay"
+                ></iframe>
+                <div class="phone__overlay" aria-hidden="true">
+                  <span class="phone__time">9:41</span>
+                  <span class="phone__island"></span>
+                  <svg class="phone__status" viewBox="0 0 78 14" fill="currentColor">
+                    <rect x="0" y="8" width="3.4" height="5" rx="1" />
+                    <rect x="5" y="6" width="3.4" height="7" rx="1" />
+                    <rect x="10" y="3.5" width="3.4" height="9.5" rx="1" />
+                    <rect x="15" y="1" width="3.4" height="12" rx="1" />
+                    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M25.5 5.2a10 10 0 0 1 14 0M28.6 8.4a5.6 5.6 0 0 1 7.8 0" />
+                      <path d="M32.5 11.6h.01" stroke-width="2.8" />
+                    </g>
+                    <rect
+                      x="47.5"
+                      y="1"
+                      width="25"
+                      height="12"
+                      rx="3.8"
+                      fill="none"
+                      stroke="currentColor"
+                      opacity="0.45"
+                    />
+                    <rect x="49.5" y="3" width="21" height="8" rx="2.2" />
+                    <path d="M74.5 5v4c.9-.3 1.5-1.1 1.5-2s-.6-1.7-1.5-2z" opacity="0.5" />
+                  </svg>
+                  <span class="phone__home"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="caption">
+            <strong class="caption__name" data-i18n="phoneCaption"></strong>
+            <span data-i18n="phoneNote"></span>
+          </figcaption>
+        </figure>
+      </main>
+    </div>
+  </body>
+</html>

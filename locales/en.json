@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "Fretmate listens through the microphone to tune your guitar. Audio never leaves your device."
+  }
+}
