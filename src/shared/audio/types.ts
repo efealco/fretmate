@@ -11,12 +11,14 @@ export interface MicrophoneSource {
 }
 
 export interface ClickPlayer {
-  /** Audio clock in seconds. It stands still until `resume`. */
+  /** Audio clock in seconds. It stands still until `resume` and while suspended. */
   readonly currentTime: number;
-  /** Unlocks audio output; call it from a user gesture. */
+  /** Unlocks audio output, or continues after `suspend`; call it from a user gesture. */
   resume(): Promise<void>;
   /** Plays one click at `atTime` on the audio clock, or at once when that time has passed. */
   schedule(atTime: number, accent: boolean): void;
   /** Drops the clicks that have not started yet. */
   cancelScheduled(): void;
+  /** Releases audio output once a click that is sounding has ended. `resume` takes it back. */
+  suspend(): void;
 }

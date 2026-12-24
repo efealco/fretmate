@@ -1,3 +1,2 @@
 export { AppShell } from './AppShell';
-export type { LayoutMode } from './layoutMode';
-export { useLayoutMode } from './useLayoutMode';
+export { useLayoutMode, type LayoutMode } from '@/shared/device';

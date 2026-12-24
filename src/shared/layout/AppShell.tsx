@@ -2,13 +2,13 @@ import { TabSlot, useTabsWithTriggers } from 'expo-router/ui';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useLayoutMode } from '@/shared/device';
 import { theme } from '@/shared/theme';
 
 import { navigationItems } from './navigationItems';
 import { Sidebar } from './Sidebar';
 import { TabBar } from './TabBar';
 import { TopBar } from './TopBar';
-import { useLayoutMode } from './useLayoutMode';
 
 const triggers = navigationItems.map(({ name, href }) => ({
   type: 'internal' as const,

@@ -13,6 +13,7 @@ function createFakeContext() {
     currentTime: 0,
     destination: createNode(),
     resume: jest.fn(() => Promise.resolve()),
+    suspend: jest.fn(() => Promise.resolve()),
     createOscillator: () => ({
       ...createNode(),
       frequency: createParam(),
@@ -65,5 +66,43 @@ describe('createOscillatorClickPlayer', () => {
 
     expect(envelopes[0]?.disconnect).not.toHaveBeenCalled();
     expect(envelopes[1]?.disconnect).toHaveBeenCalledTimes(1);
+  });
+
+  describe('suspend', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+
+    it('lets a sounding click end before it suspends the context', () => {
+      const { context } = createFakeContext();
+      const player = createOscillatorClickPlayer(() => context);
+      void player.resume();
+
+      player.suspend();
+      jest.advanceTimersByTime(50);
+      expect(context.suspend).not.toHaveBeenCalled();
+
+      jest.advanceTimersByTime(1000);
+      expect(context.suspend).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps running when it is resumed right away', () => {
+      const { context } = createFakeContext();
+      const player = createOscillatorClickPlayer(() => context);
+      void player.resume();
+
+      player.suspend();
+      void player.resume();
+      jest.advanceTimersByTime(1000);
+
+      expect(context.suspend).not.toHaveBeenCalled();
+    });
+
+    it('does not create a context', () => {
+      const createContext = jest.fn(() => createFakeContext().context);
+      createOscillatorClickPlayer(createContext).suspend();
+      jest.advanceTimersByTime(1000);
+
+      expect(createContext).not.toHaveBeenCalled();
+    });
   });
 });

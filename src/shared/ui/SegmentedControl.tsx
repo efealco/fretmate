@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { theme } from '@/shared/theme';
 
-import { Text } from './Text';
+import { RadioGroup } from './RadioGroup';
+import { RadioPill } from './RadioPill';
 
 export interface SegmentOption<Value extends string | number> {
   value: Value;
@@ -16,6 +17,8 @@ export interface SegmentedControlProps<Value extends string | number> {
   options: readonly SegmentOption<Value>[];
   value: Value;
   onChange: (value: Value) => void;
+  /** For placing the control; it sits at the start of its container by default. */
+  style?: StyleProp<ViewStyle>;
 }
 
 export function SegmentedControl<Value extends string | number>({
@@ -23,44 +26,20 @@ export function SegmentedControl<Value extends string | number>({
   options,
   value,
   onChange,
+  style,
 }: SegmentedControlProps<Value>) {
   return (
-    <View role="radiogroup" aria-label={accessibilityLabel} style={styles.track}>
+    <RadioGroup accessibilityLabel={accessibilityLabel} style={[styles.track, style]}>
       {options.map((option) => (
-        <Segment
+        <RadioPill
           key={option.value}
-          option={option}
+          label={option.label}
+          accessibilityLabel={option.accessibilityLabel}
           isSelected={option.value === value}
-          onSelect={onChange}
+          onSelect={() => onChange(option.value)}
         />
       ))}
-    </View>
-  );
-}
-
-interface SegmentProps<Value extends string | number> {
-  option: SegmentOption<Value>;
-  isSelected: boolean;
-  onSelect: (value: Value) => void;
-}
-
-function Segment<Value extends string | number>({
-  option,
-  isSelected,
-  onSelect,
-}: SegmentProps<Value>) {
-  return (
-    <Pressable
-      role="radio"
-      aria-checked={isSelected}
-      aria-label={option.accessibilityLabel}
-      onPress={() => onSelect(option.value)}
-      style={[styles.segment, isSelected && styles.selectedSegment]}
-    >
-      <Text variant="label" color={isSelected ? 'paper' : 'inkSoft'}>
-        {option.label}
-      </Text>
-    </Pressable>
+    </RadioGroup>
   );
 }
 
@@ -74,13 +53,4 @@ const styles = StyleSheet.create({
     borderRadius: theme.radii.pill,
     backgroundColor: theme.colors.sand,
   },
-  segment: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: theme.minTouchTarget,
-    minHeight: theme.minTouchTarget,
-    paddingHorizontal: theme.spacing.md,
-    borderRadius: theme.radii.pill,
-  },
-  selectedSegment: { backgroundColor: theme.colors.ink },
 });

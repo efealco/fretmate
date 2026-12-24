@@ -28,6 +28,7 @@ export interface ClickAudioContext {
   readonly currentTime: number;
   readonly destination: ClickAudioNode;
   resume(): Promise<void>;
+  suspend(): Promise<void>;
   createOscillator(): ClickOscillator;
   createGain(): ClickGain;
 }
@@ -45,6 +46,8 @@ interface ClickSound {
 const ACCENT_SOUND: ClickSound = { frequency: 1600, volume: 1 };
 const REGULAR_SOUND: ClickSound = { frequency: 1000, volume: 0.6 };
 const CLICK_DURATION_S = 0.05;
+/** Longer than a click, so that stopping never cuts one off with a pop. */
+const SUSPEND_DELAY_MS = 100;
 /** An exponential ramp cannot reach zero; this is quiet enough to end without a pop. */
 const SILENT_VOLUME = 0.001;
 
@@ -73,6 +76,7 @@ function playClick(
 export function createOscillatorClickPlayer(createContext: () => ClickAudioContext): ClickPlayer {
   let context: ClickAudioContext | null = null;
   let scheduledClicks: ScheduledClick[] = [];
+  let suspendTimer: ReturnType<typeof setTimeout> | undefined;
 
   function getContext(): ClickAudioContext {
     context ??= createContext();
@@ -93,6 +97,7 @@ export function createOscillatorClickPlayer(createContext: () => ClickAudioConte
       return getCurrentTime();
     },
     resume() {
+      clearTimeout(suspendTimer);
       return getContext().resume();
     },
     schedule(atTime, accent) {
@@ -103,6 +108,10 @@ export function createOscillatorClickPlayer(createContext: () => ClickAudioConte
     cancelScheduled() {
       getPendingClicks().forEach((click) => click.silence());
       scheduledClicks = [];
+    },
+    suspend() {
+      clearTimeout(suspendTimer);
+      suspendTimer = setTimeout(() => void context?.suspend(), SUSPEND_DELAY_MS);
     },
   };
 }

@@ -17,11 +17,12 @@ codebase; the web build is published to GitHub Pages.
     src/features/practice/    domain/ state/ ui/ strings.ts index.ts
     src/shared/theme/         tokens, ThemeProvider-free `theme` object
     src/shared/i18n/          language store, `createTranslator(strings)` hook factory
-    src/shared/storage/       `createPersistedStore` (zustand + AsyncStorage), cross-frame sync on web
+    src/shared/storage/       `createPersistedStore` (zustand + AsyncStorage), cross-frame sync on web, in memory when storage fails
     src/shared/audio/         ports: `MicrophoneSource`, `ClickPlayer`; web and native implementations
-    src/shared/device/        `useDeviceFrame()`: 'iphone' when the page runs in the showcase phone
+    src/shared/device/        `useDeviceFrame()`: 'iphone' when the page runs in the showcase phone;
+                              `useLayoutMode()`: 'sidebar' or 'tabs'
     src/shared/layout/        AppShell: sidebar >= 900 px, bottom tabs below
-    src/shared/ui/            Screen, Text, Button, Card, IconButton, SegmentedControl
+    src/shared/ui/            Screen, Text, Button, Card, IconButton, SegmentedControl, RadioGroup, Radio, RadioPill
     showcase/                 static page: browser frame + iPhone frame, both running the live app
 
 A feature exposes only its screen(s) through `index.ts`. Tests sit next to the code as `*.test.ts(x)`.
@@ -34,10 +35,11 @@ A feature exposes only its screen(s) through `index.ts`. Tests sit next to the c
     }
     type MicrophoneErrorReason = 'permission-denied' | 'unavailable';
     interface ClickPlayer {
-      readonly currentTime: number;                          // audio clock, seconds
+      readonly currentTime: number;                          // audio clock, seconds; stands still while suspended
       resume(): Promise<void>;                               // call from a user gesture
       schedule(atTime: number, accent: boolean): void;
       cancelScheduled(): void;
+      suspend(): void;                                       // releases the output until the next resume()
     }
     createMicrophoneSource(): MicrophoneSource
     createClickPlayer(): ClickPlayer
@@ -45,6 +47,12 @@ A feature exposes only its screen(s) through `index.ts`. Tests sit next to the c
     // shared/storage
     createPersistedStore<T>(name: string, version: number, initializer): zustand hook
     // web: other same-origin frames rehydrate on the `storage` event
+    // never rejects: when storage is blocked or full, the state lives in memory
+
+    // shared/ui
+    <RadioGroup accessibilityLabel><Radio isSelected onSelect>...</Radio></RadioGroup>
+    // web keyboard: Space selects, arrow keys move focus and selection, Tab stops at the selected radio
+    // use these (or RadioPill, SegmentedControl) instead of a bare role="radio"
 
     // shared/i18n
     const useTranslation = createTranslator({ tr: {...}, en: {...} })  // both languages must have the same keys (type-checked)

@@ -1,7 +1,8 @@
 import { TabTrigger } from 'expo-router/ui';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 
-import type { LayoutMode } from './layoutMode';
+import type { LayoutMode } from '@/shared/device';
+
 import { navigationItems } from './navigationItems';
 import { NavigationLink } from './NavigationLink';
 import { useLayoutTranslation } from './strings';

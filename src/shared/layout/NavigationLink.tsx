@@ -2,10 +2,9 @@ import type { TabTriggerSlotProps } from 'expo-router/ui';
 import type { ComponentType } from 'react';
 import { Platform, Pressable, StyleSheet, type TextStyle, type ViewStyle } from 'react-native';
 
+import type { LayoutMode } from '@/shared/device';
 import { theme } from '@/shared/theme';
 import { Text, type IconProps } from '@/shared/ui';
-
-import type { LayoutMode } from './layoutMode';
 
 interface NavigationLinkProps extends Omit<TabTriggerSlotProps, 'ref' | 'style'> {
   label: string;

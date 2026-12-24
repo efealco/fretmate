@@ -58,4 +58,41 @@ describe('createPersistedStore', () => {
     await waitFor(() => expect(useCounter.getState().count).toBe(42));
     expect(AsyncStorage.setItem).not.toHaveBeenCalled();
   });
+
+  describe('when storage fails', () => {
+    const deny = () => Promise.reject(new Error('Storage is blocked or full'));
+
+    it('starts from the initial state when it cannot read', async () => {
+      jest.mocked(AsyncStorage.getItem).mockImplementationOnce(deny);
+      const useCounter = createCounterStore('unreadable');
+
+      await waitFor(() => expect(useCounter.persist.hasHydrated()).toBe(true));
+      expect(useCounter.getState().count).toBe(0);
+    });
+
+    it('keeps a change that it cannot write, also after a reload', async () => {
+      await writeCount('unwritable', 7);
+      const useCounter = createCounterStore('unwritable');
+      await waitFor(() => expect(useCounter.getState().count).toBe(7));
+      jest.mocked(AsyncStorage.setItem).mockImplementationOnce(deny);
+
+      // The persist middleware returns the promise of the write, whatever the zustand types say.
+      await expect(useCounter.setState({ count: 8 })).resolves.toBeUndefined();
+      await useCounter.persist.rehydrate();
+
+      expect(useCounter.getState().count).toBe(8);
+    });
+
+    it('reads from storage again once a write succeeds', async () => {
+      const useCounter = createCounterStore('recovers');
+      jest.mocked(AsyncStorage.setItem).mockImplementationOnce(deny);
+      await useCounter.setState({ count: 1 });
+      await useCounter.setState({ count: 2 });
+      await writeCount('recovers', 42);
+
+      await useCounter.persist.rehydrate();
+
+      expect(useCounter.getState().count).toBe(42);
+    });
+  });
 });
