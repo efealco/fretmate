@@ -1,6 +1,6 @@
 # Fretmate
 
-A guitar practice companion: chromatic tuner, metronome and practice log, in Turkish and English.
+A guitar practice companion: standard-tuning tuner, metronome and practice log, in Turkish and English.
 One Expo / React Native codebase runs on iOS, Android and the web. The web build is published at
 [efealco.tech/fretmate](https://efealco.tech/fretmate/).
 
