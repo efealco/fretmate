@@ -17,7 +17,7 @@ const STROKE_WIDTH = 1.75;
  */
 export function Icon({
   size = VIEW_BOX_SIZE,
-  color = 'ink',
+  color = 'cream',
   children,
 }: PropsWithChildren<IconProps>) {
   return (

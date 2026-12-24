@@ -40,7 +40,7 @@ export function TimerStatus({ timer, lastEnding, onRestore }: TimerStatusProps) 
   const discardedTimer = !timer && lastEnding?.outcome === 'discarded' ? lastEnding.timer : null;
   return (
     <View style={styles.status}>
-      <Text variant="label" color="inkSoft" aria-live="polite" style={styles.message}>
+      <Text variant="label" color="muted" aria-live="polite" style={styles.message}>
         {timer ? describeTimer(t, timer) : describeEnding(t, lastEnding)}
       </Text>
       {discardedTimer && (

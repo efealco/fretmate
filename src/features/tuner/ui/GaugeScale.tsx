@@ -28,14 +28,14 @@ export function GaugeScale() {
     <Svg width="100%" height="100%" viewBox={`0 0 ${GAUGE_WIDTH} ${GAUGE_HEIGHT}`} aria-hidden>
       <Path
         d={scaleArc(-GAUGE_RANGE_CENTS, GAUGE_RANGE_CENTS)}
-        stroke={theme.colors.sand}
+        stroke={theme.colors.raised}
         strokeWidth={SCALE_WIDTH}
         strokeLinecap="round"
         fill="none"
       />
       <Path
         d={scaleArc(-IN_TUNE_TOLERANCE_CENTS, IN_TUNE_TOLERANCE_CENTS)}
-        stroke={theme.colors.blue}
+        stroke={theme.colors.tuned}
         strokeWidth={SCALE_WIDTH}
         fill="none"
       />
@@ -71,7 +71,7 @@ function EndLabel({ cents }: { cents: number }) {
       x={x}
       y={y + LABEL_OFFSET_Y}
       textAnchor="middle"
-      fill={theme.colors.inkSoft}
+      fill={theme.colors.muted}
       fontFamily={theme.fonts.mono}
       fontSize={theme.fontSizes.xs}
     >

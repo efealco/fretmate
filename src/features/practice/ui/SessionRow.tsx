@@ -29,7 +29,7 @@ export function SessionRow({ session, today, onDelete }: SessionRowProps) {
     <View style={styles.row}>
       <View style={styles.description}>
         <Text variant="label">{focus}</Text>
-        <Text variant="caption" color="inkSoft">
+        <Text variant="caption" color="muted">
           {day}
         </Text>
       </View>

@@ -25,7 +25,7 @@ export function TimeSignaturePicker() {
         onChange={setTimeSignature}
         style={styles.control}
       />
-      <Text variant="caption" color="inkSoft">
+      <Text variant="caption" color="muted">
         {t(beatUnit === 'eighth' ? 'eighthBeat' : 'quarterBeat')}
       </Text>
     </View>

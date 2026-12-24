@@ -1,24 +1,25 @@
 import { Platform } from 'react-native';
 
 const colors = {
-  cream: '#f4ecdf',
-  paper: '#faf6ef',
-  sand: '#eadfcc',
-  ink: '#1d2433',
-  inkSoft: '#4b5468',
-  blue: '#4a78a8',
-  blueDeep: '#2f5a88',
-  sky: '#a9c4de',
-  ochre: '#d9a35f',
-  terracotta: '#c8714f',
-  line: 'rgba(29, 36, 51, 0.14)',
+  night: '#0b0d14',
+  surface: '#141826',
+  raised: '#1e2436',
+  line: 'rgba(243, 237, 226, 0.10)',
+  cream: '#f3ede2',
+  muted: '#9aa3b8',
+  flat: '#6fb7ff',
+  sharp: '#ff7a5c',
+  tuned: '#63e6ae',
+  amber: '#ffb454',
+  /** Stage light only: too dark for text. */
+  deepBlue: '#2b4fa8',
 } as const;
 
 const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 } as const;
 
-const radii = { sm: 8, md: 14, lg: 22, pill: 999 } as const;
+const radii = { sm: 10, md: 16, lg: 26, pill: 999 } as const;
 
-const fontSizes = { xs: 12, sm: 14, md: 16, lg: 20, xl: 24, xxl: 34, display: 72 } as const;
+const fontSizes = { xs: 12, sm: 14, md: 16, lg: 22, xl: 28, xxl: 36, display: 88 } as const;
 
 /** Browsers show the fallback stack while the font file loads; native waits for the font instead. */
 function fontFamily(name: string, webFallback: string): string {
@@ -26,18 +27,16 @@ function fontFamily(name: string, webFallback: string): string {
 }
 
 const fonts = {
-  heading: fontFamily('Fraunces_600SemiBold', 'Georgia, serif'),
-  body: fontFamily('Inter_400Regular', 'system-ui, sans-serif'),
-  bodyMedium: fontFamily('Inter_500Medium', 'system-ui, sans-serif'),
-  bodySemiBold: fontFamily('Inter_600SemiBold', 'system-ui, sans-serif'),
+  display: fontFamily('BricolageGrotesque_800ExtraBold', 'system-ui, sans-serif'),
+  body: fontFamily('BricolageGrotesque_400Regular', 'system-ui, sans-serif'),
+  strong: fontFamily('BricolageGrotesque_600SemiBold', 'system-ui, sans-serif'),
   mono: fontFamily('JetBrainsMono_500Medium', 'ui-monospace, monospace'),
 } as const;
 
 /** Smallest comfortable touch target, from the platform accessibility guidelines. */
 const minTouchTarget = 44;
 
-const pressedOpacity = 0.7;
-const disabledOpacity = 0.45;
+const disabledOpacity = 0.4;
 
 export const theme = {
   colors,
@@ -46,7 +45,6 @@ export const theme = {
   fontSizes,
   fonts,
   minTouchTarget,
-  pressedOpacity,
   disabledOpacity,
 } as const;
 

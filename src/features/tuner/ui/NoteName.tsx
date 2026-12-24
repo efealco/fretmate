@@ -30,6 +30,6 @@ export function NoteName({ note, size, color }: NoteNameProps) {
 }
 
 const styles = StyleSheet.create({
-  letter: { fontFamily: theme.fonts.heading },
+  letter: { fontFamily: theme.fonts.display },
   octave: { fontFamily: theme.fonts.mono },
 });

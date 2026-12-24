@@ -24,8 +24,8 @@ export function TuningVerdict({ tuning }: { tuning: Tuning }) {
   const isInTune = tuning === 'in-tune';
   return (
     <View style={[styles.verdict, isInTune && styles.inTune]}>
-      <VerdictIcon size={ICON_SIZE} color={isInTune ? 'paper' : tuningColors[tuning]} />
-      <Text variant="label" color={isInTune ? 'paper' : 'ink'}>
+      <VerdictIcon size={ICON_SIZE} color={isInTune ? 'night' : tuningColors[tuning]} />
+      <Text variant="label" color={isInTune ? 'night' : 'cream'}>
         {t(`tuning.${tuning}`)}
       </Text>
     </View>
@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.spacing.md,
     paddingVertical: theme.spacing.sm,
     borderRadius: theme.radii.pill,
-    backgroundColor: theme.colors.sand,
+    backgroundColor: theme.colors.raised,
   },
-  inTune: { backgroundColor: theme.colors.blueDeep },
+  inTune: { backgroundColor: theme.colors.tuned },
 });

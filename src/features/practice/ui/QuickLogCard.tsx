@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { theme } from '@/shared/theme';
-import { Button, Card, Text } from '@/shared/ui';
+import { Button, Panel, Text } from '@/shared/ui';
 
 import { MS_PER_MINUTE } from '../domain/duration';
 import { QUICK_LOG_MINUTES } from '../domain/session';
@@ -23,9 +23,9 @@ export function QuickLogCard() {
   };
 
   return (
-    <Card>
+    <Panel>
       <Text variant="heading">{t('quickLogHeading')}</Text>
-      <Text variant="label" color="inkSoft" aria-live="polite">
+      <Text variant="label" color="muted" aria-live="polite">
         {lastLoggedMinutes === null
           ? t('quickLogHint', { focus: t(focus) })
           : t('quickLogged', { duration: describeMinutes(lastLoggedMinutes) })}
@@ -41,7 +41,7 @@ export function QuickLogCard() {
           </View>
         ))}
       </View>
-    </Card>
+    </Panel>
   );
 }
 

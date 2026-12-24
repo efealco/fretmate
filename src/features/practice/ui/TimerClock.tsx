@@ -16,7 +16,7 @@ export function TimerClock({ timer }: { timer: PracticeTimer | null }) {
       variant="number"
       role="timer"
       aria-label={t('elapsedTime', { clock })}
-      color={timer ? 'ink' : 'inkSoft'}
+      color={timer ? 'cream' : 'muted'}
       style={styles.clock}
     >
       {clock}

@@ -1,16 +1,17 @@
 import type { TabTriggerSlotProps } from 'expo-router/ui';
 import type { ComponentType } from 'react';
-import { Platform, Pressable, StyleSheet, type TextStyle, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 
-import type { LayoutMode } from '@/shared/device';
 import { theme } from '@/shared/theme';
 import { Text, type IconProps } from '@/shared/ui';
 
 interface NavigationLinkProps extends Omit<TabTriggerSlotProps, 'ref' | 'style'> {
   label: string;
   icon: ComponentType<IconProps>;
-  layoutMode: LayoutMode;
 }
+
+const ICON_SIZE = 22;
+const PRESSED_SCALE = 0.92;
 
 /** Web links announce the current page with `aria-current`; native ones use the selected state. */
 function currentPageProps(isCurrent: boolean) {
@@ -23,50 +24,37 @@ function currentPageProps(isCurrent: boolean) {
 export function NavigationLink({
   label,
   icon: LinkIcon,
-  layoutMode,
   isFocused = false,
   ...triggerProps
 }: NavigationLinkProps) {
-  const color = isFocused ? 'blueDeep' : 'inkSoft';
   return (
     <Pressable
       {...triggerProps}
       {...currentPageProps(isFocused)}
       role="link"
-      style={[linkStyles[layoutMode], isFocused && currentLinkStyles[layoutMode]]}
+      style={({ pressed }) => [styles.link, pressed && styles.pressed]}
     >
-      <LinkIcon color={color} />
-      <Text variant="label" color={color} style={labelStyles[layoutMode]}>
+      <LinkIcon size={ICON_SIZE} color={isFocused ? 'amber' : 'muted'} />
+      <Text
+        variant="caption"
+        color={isFocused ? 'cream' : 'muted'}
+        style={isFocused && styles.currentLabel}
+      >
         {label}
       </Text>
     </Pressable>
   );
 }
 
-const linkStyles = StyleSheet.create<Record<LayoutMode, ViewStyle>>({
-  sidebar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.spacing.md,
-    minHeight: theme.minTouchTarget,
-    paddingHorizontal: theme.spacing.md,
-    borderRadius: theme.radii.md,
-  },
-  tabs: {
+const styles = StyleSheet.create({
+  link: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     gap: theme.spacing.xs,
-    paddingVertical: theme.spacing.sm,
+    minHeight: theme.minTouchTarget,
+    borderRadius: theme.radii.md,
   },
-});
-
-const currentLinkStyles = StyleSheet.create<Record<LayoutMode, ViewStyle>>({
-  sidebar: { backgroundColor: theme.colors.sand },
-  tabs: {},
-});
-
-const labelStyles = StyleSheet.create<Record<LayoutMode, TextStyle>>({
-  sidebar: {},
-  tabs: { fontSize: theme.fontSizes.xs, lineHeight: 16 },
+  pressed: { transform: [{ scale: PRESSED_SCALE }] },
+  currentLabel: { fontFamily: theme.fonts.strong },
 });

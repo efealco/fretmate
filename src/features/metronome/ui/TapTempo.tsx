@@ -12,7 +12,7 @@ export function TapTempo() {
   return (
     <View style={styles.tapTempo}>
       <Button variant="secondary" label={t('tapTempo')} onPress={tap} />
-      <Text variant="caption" color="inkSoft">
+      <Text variant="caption" color="muted">
         {t('tapTempoHint')}
       </Text>
     </View>

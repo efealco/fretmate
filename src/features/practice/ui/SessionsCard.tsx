@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { theme } from '@/shared/theme';
-import { Button, Card, Text } from '@/shared/ui';
+import { Button, Panel, Text } from '@/shared/ui';
 
 import type { PracticeSession } from '../domain/session';
 import { deleteSession, restoreSession } from '../state/practiceActions';
@@ -30,20 +30,20 @@ export function SessionsCard() {
   };
 
   return (
-    <Card>
+    <Panel>
       <View aria-live="polite">
         <Text variant="heading">{t('sessionsHeading')}</Text>
         {deletedSession && <DeletedNotice onUndo={() => undo(deletedSession)} />}
       </View>
       {sessions.length === 0 && (
-        <Text variant="label" color="inkSoft">
+        <Text variant="label" color="muted">
           {t('noSessions')}
         </Text>
       )}
       {sessions.slice(0, RECENT_SESSION_COUNT).map((session) => (
         <SessionRow key={session.id} session={session} today={today} onDelete={remove} />
       ))}
-    </Card>
+    </Panel>
   );
 }
 
@@ -51,7 +51,7 @@ function DeletedNotice({ onUndo }: { onUndo: () => void }) {
   const t = usePracticeTranslation();
   return (
     <View style={styles.notice}>
-      <Text variant="label" color="inkSoft">
+      <Text variant="label" color="muted">
         {t('sessionDeleted')}
       </Text>
       <Button label={t('undo')} variant="secondary" icon={UndoIcon} onPress={onUndo} />

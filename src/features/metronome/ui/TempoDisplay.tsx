@@ -22,8 +22,8 @@ export function TempoDisplay({ tempo }: TempoDisplayProps) {
       style={styles.display}
     >
       <View style={styles.value}>
-        <Text style={styles.number}>{tempo}</Text>
-        <Text variant="label" color="inkSoft">
+        <Text variant="figure">{tempo}</Text>
+        <Text variant="label" color="muted">
           {t('bpm')}
         </Text>
       </View>
@@ -35,6 +35,5 @@ export function TempoDisplay({ tempo }: TempoDisplayProps) {
 const styles = StyleSheet.create({
   display: { alignItems: 'center' },
   value: { flexDirection: 'row', alignItems: 'baseline', gap: theme.spacing.sm },
-  number: { fontFamily: theme.fonts.mono, fontSize: theme.fontSizes.display, lineHeight: 80 },
-  name: { fontFamily: theme.fonts.heading, fontSize: theme.fontSizes.lg, lineHeight: 28 },
+  name: { fontFamily: theme.fonts.display, fontSize: theme.fontSizes.lg, lineHeight: 28 },
 });

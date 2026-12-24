@@ -6,8 +6,8 @@
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "fretmate",
-    "userInterfaceStyle": "light",
-    "backgroundColor": "#f4ecdf",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0b0d14",
     "locales": {
       "en": "./locales/en.json",
       "tr": "./locales/tr.json"
@@ -22,7 +22,7 @@
     "android": {
       "package": "tech.efealco.fretmate",
       "adaptiveIcon": {
-        "backgroundColor": "#1d2433",
+        "backgroundColor": "#0b0d14",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       }
@@ -38,9 +38,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#f4ecdf",
+          "backgroundColor": "#0b0d14",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 120
+          "imageWidth": 140
         }
       ],
       [

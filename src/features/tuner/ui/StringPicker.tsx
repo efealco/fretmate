@@ -43,7 +43,7 @@ export function StringPicker({ lockedString, readString, onLock }: StringPickerP
           />
         ))}
       </View>
-      <Text variant="caption" color="inkSoft">
+      <Text variant="caption" color="muted">
         {t('stringSelectionHint')}
       </Text>
     </RadioGroup>
@@ -68,7 +68,7 @@ function StringChoice({ string, isLocked, isHeard, onLock, style }: StringChoice
       onSelect={() => onLock(string)}
       style={[styles.surface, styles.string, isLocked && styles.lockedString, style]}
     >
-      <NoteName note={note} size={theme.fontSizes.lg} color={isLocked ? 'paper' : 'ink'} />
+      <NoteName note={note} size={theme.fontSizes.lg} color={isLocked ? 'night' : 'cream'} />
       {isHeard && <View style={styles.heardMark} />}
     </Radio>
   );
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   surface: {
     borderWidth: 1,
     borderColor: theme.colors.line,
-    backgroundColor: theme.colors.paper,
+    backgroundColor: theme.colors.raised,
   },
   string: {
     alignItems: 'center',
@@ -88,14 +88,14 @@ const styles = StyleSheet.create({
     minHeight: theme.minTouchTarget,
     borderRadius: theme.radii.md,
   },
-  lockedString: { borderColor: theme.colors.ink, backgroundColor: theme.colors.ink },
+  lockedString: { borderColor: theme.colors.cream, backgroundColor: theme.colors.cream },
   heardMark: {
     position: 'absolute',
     bottom: theme.spacing.xs,
     width: theme.spacing.lg,
     height: 3,
     borderRadius: theme.radii.pill,
-    backgroundColor: theme.colors.blue,
+    backgroundColor: theme.colors.amber,
   },
 });
 

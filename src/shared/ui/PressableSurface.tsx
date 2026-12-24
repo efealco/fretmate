@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, type PressableProps, type ViewStyle } from 'react-native';
 
-import { theme } from '@/shared/theme';
+import { theme, withAlpha } from '@/shared/theme';
 
 import { buttonColors, type ButtonVariant } from './buttonColors';
 
@@ -8,6 +8,10 @@ interface PressableSurfaceProps extends Omit<PressableProps, 'style'> {
   variant: ButtonVariant;
   shape: ViewStyle;
 }
+
+/** A key that gives way under the finger. */
+const PRESSED_SCALE = 0.95;
+const PRESSED_BRIGHTNESS = 1.15;
 
 /** The look and press feedback that `Button` and `IconButton` have in common. */
 export function PressableSurface({ variant, shape, disabled, ...props }: PressableSurfaceProps) {
@@ -24,6 +28,7 @@ export function PressableSurface({ variant, shape, disabled, ...props }: Pressab
           backgroundColor: theme.colors[colors.background],
           borderColor: theme.colors[colors.border],
         },
+        variant === 'primary' && !disabled && styles.glow,
         pressed && styles.pressed,
         disabled && styles.disabled,
       ]}
@@ -38,6 +43,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: theme.radii.pill,
   },
-  pressed: { opacity: theme.pressedOpacity },
+  glow: { boxShadow: `0px 6px 26px ${withAlpha('amber', 0.28)}` },
+  pressed: { transform: [{ scale: PRESSED_SCALE }], filter: [{ brightness: PRESSED_BRIGHTNESS }] },
   disabled: { opacity: theme.disabledOpacity },
 });

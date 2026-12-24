@@ -2,7 +2,7 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { useLayoutMode, type LayoutMode } from '@/shared/layout';
 import { theme } from '@/shared/theme';
-import { Card, Screen } from '@/shared/ui';
+import { Panel, Screen } from '@/shared/ui';
 
 import { getMeter } from '../domain/timeSignature';
 import { useMetronomePlayback } from '../state/useMetronomePlayback';
@@ -17,17 +17,17 @@ import { TransportControls } from './TransportControls';
 export function MetronomeScreen() {
   const t = useMetronomeTranslation();
   const layoutMode = useLayoutMode();
-  const SettingsPanel = layoutMode === 'sidebar' ? Card : View;
+  const SettingsPanel = layoutMode === 'sidebar' ? Panel : View;
   const { tempo, timeSignature } = useMetronomeSettings();
   const { isPlaying, currentBeat, toggle } = useMetronomePlayback();
   return (
     <Screen title={t('title')}>
       <View style={contentStyles[layoutMode]}>
-        <Card style={cardStyles[layoutMode]}>
+        <Panel style={cardStyles[layoutMode]}>
           <BeatRow beatsPerBar={getMeter(timeSignature).beatsPerBar} currentBeat={currentBeat} />
           <TempoDisplay tempo={tempo} />
           <TransportControls isPlaying={isPlaying} onToggle={toggle} />
-        </Card>
+        </Panel>
         <SettingsPanel style={settingsStyles[layoutMode]}>
           <TimeSignaturePicker />
           <TapTempo />

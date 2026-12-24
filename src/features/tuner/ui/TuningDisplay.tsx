@@ -2,7 +2,7 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { useLayoutMode, type LayoutMode } from '@/shared/layout';
 import { theme } from '@/shared/theme';
-import { Card, Text } from '@/shared/ui';
+import { Panel, Text } from '@/shared/ui';
 
 import type { GuitarString } from '../domain/guitarStrings';
 import type { TuningReading } from '../domain/tuningReading';
@@ -24,25 +24,25 @@ export function TuningDisplay({ reading, lockedString, prompt }: TuningDisplayPr
   const layoutMode = useLayoutMode();
   const targetString = reading?.string ?? lockedString;
   return (
-    <Card style={cardStyles[layoutMode]}>
+    <Panel style={cardStyles[layoutMode]}>
       <TuningGauge reading={reading}>
         {targetString ? (
           <TargetString string={targetString} isHeard={reading !== null} />
         ) : (
-          <MicrophoneIcon size={theme.spacing.xxl} color="ochre" />
+          <MicrophoneIcon size={theme.spacing.xxl} color="amber" />
         )}
       </TuningGauge>
       <View style={styles.message}>
         {reading ? (
           <TuningVerdict tuning={reading.tuning} />
         ) : (
-          <Text color="inkSoft" style={styles.prompt}>
+          <Text color="muted" style={styles.prompt}>
             {prompt}
           </Text>
         )}
       </View>
       <ReadingDetails reading={reading} />
-    </Card>
+    </Panel>
   );
 }
 
@@ -53,9 +53,9 @@ function TargetString({ string, isHeard }: { string: GuitarString; isHeard: bool
       <NoteName
         note={string.note}
         size={theme.fontSizes.display}
-        color={isHeard ? 'ink' : 'inkSoft'}
+        color={isHeard ? 'cream' : 'muted'}
       />
-      <Text variant="label" color="inkSoft">
+      <Text variant="label" color="muted">
         {t('stringNumber', { number: string.number })}
       </Text>
     </>

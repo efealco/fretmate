@@ -11,8 +11,8 @@ export function StreakLine({ days }: { days: number }) {
   const hasStreak = days > 0;
   return (
     <View style={styles.line}>
-      <FlameIcon color={hasStreak ? 'terracotta' : 'inkSoft'} />
-      <Text variant="label" color={hasStreak ? 'ink' : 'inkSoft'} style={styles.text}>
+      <FlameIcon color={hasStreak ? 'amber' : 'muted'} />
+      <Text variant="label" color={hasStreak ? 'cream' : 'muted'} style={styles.text}>
         {hasStreak ? t('streak', { days }) : t('noStreak')}
       </Text>
     </View>

@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 
+import { useReducedMotion } from '@/shared/motion';
 import { theme, type ColorName } from '@/shared/theme';
 import { Text } from '@/shared/ui';
 
 import { BeatPulse } from './BeatPulse';
-import { useReducedMotion } from './useReducedMotion';
 
 interface BeatIndicatorProps {
   count: number;
@@ -18,14 +18,14 @@ interface BeatColors {
   content: ColorName;
 }
 
-const REGULAR_COLORS: BeatColors = { ring: 'blue', fill: 'blueDeep', content: 'paper' };
-const ACCENT_COLORS: BeatColors = { ring: 'terracotta', fill: 'ochre', content: 'ink' };
+const REGULAR_COLORS: BeatColors = { ring: 'cream', fill: 'cream', content: 'night' };
+const ACCENT_COLORS: BeatColors = { ring: 'amber', fill: 'amber', content: 'night' };
 
 /** The current beat is filled and underlined, so it stands out without relying on colour. */
 export function BeatIndicator({ count, isAccented, isCurrent }: BeatIndicatorProps) {
   const isMotionReduced = useReducedMotion();
   const colors = isAccented ? ACCENT_COLORS : REGULAR_COLORS;
-  const fill = isCurrent ? colors.fill : 'paper';
+  const fill = isCurrent ? colors.fill : 'raised';
 
   return (
     <View style={styles.beat}>
@@ -38,7 +38,7 @@ export function BeatIndicator({ count, isAccented, isCurrent }: BeatIndicatorPro
             { borderColor: theme.colors[colors.ring], backgroundColor: theme.colors[fill] },
           ]}
         >
-          <Text variant="number" color={isCurrent ? colors.content : 'inkSoft'}>
+          <Text variant="number" color={isCurrent ? colors.content : 'muted'}>
             {count}
           </Text>
         </View>
@@ -63,5 +63,5 @@ const styles = StyleSheet.create({
   },
   accentedDisc: { borderWidth: 3 },
   underline: { ...UNDERLINE_SIZE, borderRadius: theme.radii.pill },
-  currentUnderline: { backgroundColor: theme.colors.ink },
+  currentUnderline: { backgroundColor: theme.colors.cream },
 });

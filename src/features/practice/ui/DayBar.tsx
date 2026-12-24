@@ -38,7 +38,7 @@ export function DayBar({ weekday, durationMs, fullBarMs, isToday }: DayBarProps)
   const hasPractice = durationMs > 0;
   return (
     <View aria-hidden style={styles.day}>
-      <Text variant="number" color="inkSoft" style={styles.minutes}>
+      <Text variant="number" color="muted" style={styles.minutes}>
         {hasPractice ? toWholeMinutes(durationMs) : ''}
       </Text>
       <Svg width={BAR_WIDTH} height={CHART_HEIGHT}>
@@ -46,13 +46,13 @@ export function DayBar({ weekday, durationMs, fullBarMs, isToday }: DayBarProps)
           y={CHART_HEIGHT - BASELINE_HEIGHT}
           width={BAR_WIDTH}
           height={BASELINE_HEIGHT}
-          fill={theme.colors.sand}
+          fill={theme.colors.raised}
         />
-        {hasPractice && <Path d={barPath(height)} fill={theme.colors.blue} />}
+        {hasPractice && <Path d={barPath(height)} fill={theme.colors.amber} />}
       </Svg>
       <Text
         variant="caption"
-        color={isToday ? 'ink' : 'inkSoft'}
+        color={isToday ? 'cream' : 'muted'}
         style={isToday && styles.todayLabel}
       >
         {weekday}
@@ -65,5 +65,5 @@ const styles = StyleSheet.create({
   day: { flex: 1, alignItems: 'center', gap: theme.spacing.xs },
   // A fixed height keeps the bars on one baseline when a day has no number above it.
   minutes: { height: 16, fontSize: theme.fontSizes.xs, lineHeight: 16 },
-  todayLabel: { fontFamily: theme.fonts.bodySemiBold },
+  todayLabel: { fontFamily: theme.fonts.strong },
 });

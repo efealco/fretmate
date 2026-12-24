@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { theme } from '@/shared/theme';
-import { Card, Text } from '@/shared/ui';
+import { Panel, Text } from '@/shared/ui';
 
 import { goalProgress } from '../domain/dailyGoal';
 import { MS_PER_MINUTE } from '../domain/duration';
@@ -28,13 +28,13 @@ export function TodayCard() {
   const progress = goalProgress(practisedMs, goalMinutes);
 
   return (
-    <Card>
+    <Panel>
       <Text variant="heading">{t('todayHeading')}</Text>
       <View style={styles.total}>
         <Text variant="number" style={styles.practised}>
           {practised}
         </Text>
-        <Text variant="number" color="inkSoft">
+        <Text variant="number" color="muted">
           {t('goalOf', { goal })}
         </Text>
       </View>
@@ -45,7 +45,7 @@ export function TodayCard() {
       {progress === 1 && <Text variant="label">{t('goalReached')}</Text>}
       <StreakLine days={currentStreak(durations, today)} />
       <GoalStepper goalMinutes={goalMinutes} />
-    </Card>
+    </Panel>
   );
 }
 

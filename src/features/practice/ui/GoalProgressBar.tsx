@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     height: BAR_HEIGHT,
     overflow: 'hidden',
     borderRadius: theme.radii.pill,
-    backgroundColor: theme.colors.sand,
+    backgroundColor: theme.colors.raised,
   },
-  fill: { height: '100%', borderRadius: theme.radii.pill, backgroundColor: theme.colors.blue },
+  fill: { height: '100%', borderRadius: theme.radii.pill, backgroundColor: theme.colors.amber },
 });

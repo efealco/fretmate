@@ -34,7 +34,7 @@ export function ReadingDetails({ reading }: { reading: TuningReading | null }) {
 function Detail({ label, value }: { label: string; value: string | null }) {
   return (
     <View style={styles.detail}>
-      <Text variant="caption" color="inkSoft">
+      <Text variant="caption" color="muted">
         {label}
       </Text>
       <Text variant="number">{value ?? NO_VALUE}</Text>

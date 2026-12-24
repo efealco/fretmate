@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { useLanguage } from '@/shared/i18n';
-import { Card, Text } from '@/shared/ui';
+import { Panel, Text } from '@/shared/ui';
 
 import { MS_PER_MINUTE } from '../domain/duration';
 import { durationOn } from '../domain/durationByDay';
@@ -33,7 +33,7 @@ export function WeekCard() {
     .join(', ');
 
   return (
-    <Card>
+    <Panel>
       <View style={styles.header}>
         <Text variant="heading">{t('weekHeading')}</Text>
         <Text variant="number">{formatDuration(t, weekTotal)}</Text>
@@ -54,7 +54,7 @@ export function WeekCard() {
           />
         ))}
       </View>
-    </Card>
+    </Panel>
   );
 }
 

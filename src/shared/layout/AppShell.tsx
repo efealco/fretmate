@@ -1,13 +1,20 @@
-import { TabSlot, useTabsWithTriggers } from 'expo-router/ui';
+import {
+  defaultTabsSlotRender,
+  TabSlot,
+  useTabsWithTriggers,
+  type TabsSlotRenderOptions,
+} from 'expo-router/ui';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useLayoutMode } from '@/shared/device';
-import { theme } from '@/shared/theme';
+import { MotionScope } from '@/shared/motion';
+import { Stage } from '@/shared/stage';
+import { ScreenInsetProvider } from '@/shared/ui';
 
 import { navigationItems } from './navigationItems';
-import { Sidebar } from './Sidebar';
-import { TabBar } from './TabBar';
+import { Rail } from './Rail';
+import { TabBar, useTabBarInset } from './TabBar';
 import { TopBar } from './TopBar';
 
 const triggers = navigationItems.map(({ name, href }) => ({
@@ -16,7 +23,18 @@ const triggers = navigationItems.map(({ name, href }) => ({
   href,
 }));
 
-/** Frame around every route: navigation, language toggle and safe-area padding. */
+type TabDescriptor = Parameters<typeof defaultTabsSlotRender>[0];
+
+/** Screens stay mounted behind the current one; their motion stops until they return. */
+function renderScreen(descriptor: TabDescriptor, options: TabsSlotRenderOptions) {
+  return (
+    <MotionScope key={descriptor.route.key} isActive={options.isFocused}>
+      {defaultTabsSlotRender(descriptor, options)}
+    </MotionScope>
+  );
+}
+
+/** Frame around every route: stage, navigation, language toggle and safe-area padding. */
 export function AppShell() {
   // `NavigationContent` keeps its identity while the route changes, so a compiler-memoized element
   // would never show the new tab.
@@ -24,32 +42,30 @@ export function AppShell() {
 
   const { NavigationContent } = useTabsWithTriggers({ triggers, backBehavior: 'history' });
   const { top, right, bottom, left } = useSafeAreaInsets();
-  const hasSidebar = useLayoutMode() === 'sidebar';
+  const tabBarInset = useTabBarInset();
+  const hasRail = useLayoutMode() === 'sidebar';
 
-  // The tab bar reaches the bottom edge and pads itself.
-  const safeAreaPadding = {
-    paddingTop: top,
-    paddingRight: right,
-    paddingBottom: hasSidebar ? bottom : 0,
-    paddingLeft: left,
-  };
+  const safeAreaPadding = { paddingTop: top, paddingRight: right, paddingLeft: left };
 
   return (
     <NavigationContent>
-      <View style={[styles.shell, hasSidebar && styles.withSidebar, safeAreaPadding]}>
-        {hasSidebar ? <Sidebar /> : <TopBar />}
+      <View style={[styles.shell, hasRail && styles.withRail, safeAreaPadding]}>
+        <Stage />
+        {hasRail ? <Rail /> : <TopBar />}
         <View role="main" style={styles.content}>
-          <TabSlot style={styles.slot} />
+          <ScreenInsetProvider value={hasRail ? bottom : tabBarInset}>
+            <TabSlot style={styles.slot} renderFn={renderScreen} />
+          </ScreenInsetProvider>
         </View>
-        {!hasSidebar && <TabBar />}
+        {!hasRail && <TabBar />}
       </View>
     </NavigationContent>
   );
 }
 
 const styles = StyleSheet.create({
-  shell: { flex: 1, backgroundColor: theme.colors.cream },
-  withSidebar: { flexDirection: 'row' },
+  shell: { flex: 1 },
+  withRail: { flexDirection: 'row' },
   content: { flex: 1 },
   // The slot does not shrink by default, which would push long screens past the window instead of
   // letting them scroll.

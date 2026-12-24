@@ -29,5 +29,5 @@ export function FocusPicker() {
 
 const styles = StyleSheet.create({
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm },
-  option: { backgroundColor: theme.colors.sand },
+  option: { backgroundColor: theme.colors.raised },
 });

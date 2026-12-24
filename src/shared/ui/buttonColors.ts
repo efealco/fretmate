@@ -9,6 +9,6 @@ interface ButtonColors {
 }
 
 export const buttonColors: Record<ButtonVariant, ButtonColors> = {
-  primary: { background: 'blueDeep', border: 'blueDeep', content: 'paper' },
-  secondary: { background: 'paper', border: 'line', content: 'ink' },
+  primary: { background: 'amber', border: 'amber', content: 'night' },
+  secondary: { background: 'raised', border: 'line', content: 'cream' },
 };

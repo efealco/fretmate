@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Card, Text } from '@/shared/ui';
+import { Panel, Text } from '@/shared/ui';
 
 import type { PracticeTimer } from '../domain/timer';
 import {
@@ -36,12 +36,12 @@ export function TimerCard() {
   };
 
   return (
-    <Card>
+    <Panel>
       <Text variant="heading">{t('focusHeading')}</Text>
       <FocusPicker />
       <TimerClock timer={timer} />
       <TimerStatus timer={timer} lastEnding={lastEnding} onRestore={restore} />
       <TimerControls timer={timer} onStart={start} onFinish={finish} onDiscard={discard} />
-    </Card>
+    </Panel>
   );
 }
