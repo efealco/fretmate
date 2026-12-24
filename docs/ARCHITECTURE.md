@@ -21,6 +21,7 @@ codebase; the web build is published to GitHub Pages.
     src/shared/audio/         ports: `MicrophoneSource`, `ClickPlayer`; web and native implementations
     src/shared/device/        `useDeviceFrame()`: 'iphone' when the page runs in the showcase phone;
                               `useLayoutMode()`: 'sidebar' or 'tabs'
+    src/shared/deployment/    inline script that recovers pages cached before a deployment
     src/shared/layout/        AppShell: sidebar >= 900 px, bottom tabs below
     src/shared/ui/            Screen, Text, Button, Card, IconButton, SegmentedControl, RadioGroup, Radio, RadioPill
     showcase/                 static page: browser frame + iPhone frame, both running the live app
@@ -63,6 +64,8 @@ A feature exposes only its screen(s) through `index.ts`. Tests sit next to the c
 - The showcase iframes load `app/`. The phone iframe has `name="iphone"`; `window.name` survives
   in-frame navigation, so `useDeviceFrame()` reads it and applies iPhone safe-area insets.
 - Below 900 px the showcase sends visitors straight to the app.
+- Each deployment deletes the previous hashed bundles, so an inline script in `+html.tsx` reloads a
+  page once when cached HTML asks for a missing one (`shared/deployment`).
 
 ## Visual language
 Matches efealco.tech: cream #f4ecdf, paper #faf6ef, sand #eadfcc, ink #1d2433, ink-soft #4b5468,
